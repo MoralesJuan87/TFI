@@ -1,0 +1,193 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Permitir scroll adecuadamente */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;   /* ✔ Permite scroll sin romper la estructura */
+  font-family: "Poppins", sans-serif;
+}
+
+/* Fondo general */
+body {
+  display: block !important; /* ✔ Evita que el body desacomode todo */
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  padding: 60px 0; /* ✔ separa el formulario del borde */
+  position: relative;
+}
+
+/* Fondo animado pero FIJO (no empuja contenido) */
+body::before {
+  content: "";
+  position: fixed; /* ✔ Esta corrección evita que se mueva todo */
+  top: 0;
+  left: 0;
+  width: 150%;
+  height: 150%;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  filter: blur(55px);
+  animation: float 15s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(-60px) scale(1); }
+  100% { transform: translateY(60px) scale(1.08); }
+}
+
+/* Contenedor centrado */
+.login-container {
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1; /* ✔ encima de animación */
+  padding: 20px;
+}
+
+/* Card del login */
+.login-card {
+  background: #ffffff;
+  padding: 45px 35px;
+  border-radius: 25px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  transition: 0.3s ease-in-out;
+  z-index: 2;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Logo */
+.login-logo {
+  width: 90px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 2px solid #2575fc;
+}
+
+/* Título */
+.login-card h2 {
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Input group */
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* Input */
+.input-group input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid #ccc;
+  font-size: 15px;
+  background: #fff;
+  transition: all 0.3s;
+}
+
+/* Input focus */
+.input-group input:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 12px rgba(106, 17, 203, 0.4);
+}
+
+/* Label flotante */
+.input-group label {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 15px;
+  pointer-events: none;
+  transition: all 0.3s;
+  background: white;
+  padding: 0 5px;
+}
+
+/* Efecto label */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 12px;
+  color: #2575fc;
+}
+
+/* Iconos */
+.input-group svg {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.input-group input:focus ~ svg {
+  color: #2575fc;
+}
+
+/* Botón */
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 117, 252, 0.3);
+}
+
+/* Error */
+.error {
+  color: #ff4d4f;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Link registro */
+.login-card p {
+  margin-top: 20px;
+  color: #444;
+}
+
+.login-card p a {
+  font-weight: 600;
+  cursor: pointer;
+  color: #2575fc;
+}
+
+.login-card p a:hover {
+  text-decoration: underline;
+}
+
+/* ReCAPTCHA más chico */
+.grecaptcha-badge {
+  transform: scale(0.82);
+  transform-origin: bottom right;
+}

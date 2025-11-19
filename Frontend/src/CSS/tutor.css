@@ -178,3 +178,77 @@ body {
   background-color: #218ef5 #1e3a8a;
   cursor: pointer;
 }
+
+.notification-wrapper {
+  position: relative;
+  /* display: inline-block; */
+}
+
+.notification-bell {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: #333;
+  transition: transform 0.2s;
+}
+
+.notification-bell.new {
+  animation: shake 0.8s infinite;
+  color: #ff9800;
+  filter: drop-shadow(0 0 5px #ffc107);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: red;
+  color: white;
+  font-size: 10px;
+  padding: 3px 5px;
+  border-radius: 50%;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  width: 280px;
+  z-index: 10;
+}
+
+.notification-item {
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.notification-item:hover {
+  background: #f9f9f9;
+}
+
+.notification-bell:hover {
+  transform: scale(1.1);
+}
+
+.no-notif {
+  padding: 10px;
+  text-align: center;
+  color: #777;
+}
+
+/* Animación de vibración */
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-15deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-10deg); }
+  80% { transform: rotate(15deg); }
+}
+

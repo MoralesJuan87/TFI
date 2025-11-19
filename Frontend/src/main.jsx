@@ -1,19 +1,16 @@
-// frontend/src/main.jsx (VERSIÓN FINAL CON AUTH)
-
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App.jsx';
+// frontend/src/main.jsx (MODIFICADO)
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+// ⚠️ IMPORTAMOS BrowserRouter ⚠️
 import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext'; // ⬅️ IMPORTAR AuthProvider
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    {/* ⚠️ ENVOLVEMOS LA APP EN EL ROUTER ⚠️ */}
     <BrowserRouter> 
-      {/* ⚠️ ENVOLVEMOS LA APP CON EL PROVEEDOR DE AUTENTICACIÓN ⚠️ */}
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+      <App />
     </BrowserRouter>
   </StrictMode>,
-);
+)

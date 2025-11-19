@@ -1,6 +1,6 @@
 // frontend/src/context/AuthContext.jsx
 
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 
 // Crear el Contexto
@@ -11,6 +11,7 @@ export const AuthProvider = ({ children }) => {
     const [authData, setAuthData] = useState(() => {
         const token = localStorage.getItem('token');
         const user = localStorage.getItem('user');
+
         return { 
             token: token || null, 
             user: user ? JSON.parse(user) : null 
@@ -33,11 +34,13 @@ export const AuthProvider = ({ children }) => {
         const requestInterceptor = axios.interceptors.request.use(
             config => {
                 config.headers = config.headers || {};
+                
                 if (authData.token) {
                     config.headers.Authorization = `Bearer ${authData.token}`;
                 } else {
                     delete config.headers.Authorization;
                 }
+
                 return config;
             },
             error => Promise.reject(error)
@@ -74,3 +77,6 @@ export const AuthProvider = ({ children }) => {
         </AuthContext.Provider>
     );
 };
+
+// 🔥 ESTE ERA EL QUE TE FALTABA 🔥
+export const useAuth = () => useContext(AuthContext);
