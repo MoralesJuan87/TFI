@@ -1,6 +1,9 @@
 const db = require('../../config/dataBase');
 
-// Obtener todos los profesores
+
+
+// obterner profesores
+
 const MostrarProfesores = (req, res) => {
     db.query('SELECT * FROM docentes', (err, results) => {
         if (err) return res.status(500).json({ error: 'Error al obtener los profesores' });
@@ -8,61 +11,50 @@ const MostrarProfesores = (req, res) => {
     });
 };
 
+
 // Obtener un profesor por ID
+
 const ObtenerProfesorPorId = (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params;  
     db.query('SELECT * FROM docentes WHERE id = ?', [id], (err, results) => {
         if (err) return res.status(500).json({ error: 'Error al obtener el profesor' });
-        if (!results || results.length === 0) return res.status(404).json({ error: 'Profesor no encontrado' });
+        if (results.length === 0) return res.status(404).json({ error: 'Profesor no encontrado' });
         res.json(results[0]);
     });
-};
+}
+
 
 // Agregar un nuevo profesor
 const AgregarProfesor = (req, res) => {
     const { nombre, apellido, titulo, especialidad } = req.body;
+        if (!legajo || !nombre || !apellido || !dni || !fecha_nacimiento) {
 
-    if (!nombre || !apellido) {
-        return res.status(400).json({ error: 'Faltan datos obligatorios: nombre y apellido' });
-    }
+        return res.status(400).json({ error: 'Faltan datos obligatorios' });
+    }   
+    db.query('INSERT INTO docentes (nombre, apellido, titulo, especialidad) VALUES (?, ?, ?, ?, ?)',
+    [legajo, nombre, apellido, dni, fecha_nacimiento], (err, results) => {
+        if (err) return res.status(500).json({ error: 'Error al agregar el profesor' });
+        res.status(201).json({ message: 'Profesor agregado exitosamente', id: results.insertId });
+    });
+};  
 
-    db.query(
-        'INSERT INTO docentes (nombre, apellido, titulo, especialidad) VALUES (?, ?, ?, ?)',
-        [nombre, apellido, titulo || null, especialidad || null],
-        (err, results) => {
-            if (err) return res.status(500).json({ error: 'Error al agregar el profesor' });
-            res.status(201).json({ message: 'Profesor agregado exitosamente', id: results.insertId });
-        }
-    );
-};
 
-// Actualizar un profesor
+// actualizar un profesor
 const ActualizarProfesor = (req, res) => {
     const { id } = req.params;
-    const { nombre, apellido, titulo, especialidad } = req.body;
+    const { legajo, nombre, apellido, dni, fecha_nacimiento } = req.body;
+    db.query('UPDATE docentes SET  nombre = ?, apellido = ?, titulo = ?, especialidad = ? WHERE id = ?',
+    [legajo, nombre, apellido, dni, fecha_nacimiento, id], (err, results) => {
+        if (err) return res.status(500).json({ error: 'Error al actualizar el profesor' });
+        res.json({ message: 'Profesor actualizado exitosamente' });
+    });
+}
 
-    // Opcional: validar al menos un campo para actualizar
-    if (!nombre && !apellido && !titulo && !especialidad) {
-        return res.status(400).json({ error: 'Se requiere al menos un campo para actualizar' });
-    }
-
-    db.query(
-        'UPDATE docentes SET nombre = ?, apellido = ?, titulo = ?, especialidad = ? WHERE id = ?',
-        [nombre || null, apellido || null, titulo || null, especialidad || null, id],
-        (err, results) => {
-            if (err) return res.status(500).json({ error: 'Error al actualizar el profesor' });
-            if (results.affectedRows === 0) return res.status(404).json({ error: 'Profesor no encontrado' });
-            res.json({ message: 'Profesor actualizado exitosamente' });
-        }
-    );
-};
-
-// Eliminar un profesor
+//eliminar un profesor
 const EliminarProfesor = (req, res) => {
     const { id } = req.params;
     db.query('DELETE FROM docentes WHERE id = ?', [id], (err, results) => {
         if (err) return res.status(500).json({ error: 'Error al eliminar el profesor' });
-        if (results.affectedRows === 0) return res.status(404).json({ error: 'Profesor no encontrado' });
         res.json({ message: 'Profesor eliminado exitosamente' });
     });
 };

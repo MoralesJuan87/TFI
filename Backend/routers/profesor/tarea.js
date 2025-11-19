@@ -9,10 +9,10 @@ const {
     EliminarTarea
 } = require('../../controllers/profesores/tarea');
 
-router.get('/tareas', MostrarTareas);
-router.get('/tareas/:id', MostrarTareaPorId);
-router.post('/tareas', CrearTarea);
-router.put('/tareas/:id', ActualizarTarea);
-router.delete('/tareas/:id', EliminarTarea);
+router.get('/', MostrarTareas);
+router.get('/:id', MostrarTareaPorId);
+router.post('/', CrearTarea);
+router.put('/:id', ActualizarTarea);
+router.delete('/:id', EliminarTarea);
 
 module.exports = router;

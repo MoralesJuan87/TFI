@@ -2,17 +2,16 @@ const express = require('express');
 const router = express.Router();
 
 const {
-    MostrarMateriales,
-    MostrarMaterialPorId,
-    CrearMaterial,
-    ActualizarMaterial,
-    EliminarMaterial
+      ObtenerMaterialesPorDocenteId,
+  CrearMaterial,
+  ActualizarMaterial,
+  EliminarMaterial,
 } = require('../../controllers/profesores/materiales');
 
-router.get('/materiales', MostrarMateriales);
-router.get('/materiales/:id', MostrarMaterialPorId);
-router.post('/materiales', CrearMaterial);
-router.put('/materiales/:id', ActualizarMaterial);
-router.delete('/materiales/:id', EliminarMaterial);
+router.get('/:id', ObtenerMaterialesPorDocenteId);
+
+router.post('/', CrearMaterial);
+router.put('/:id', ActualizarMaterial);
+router.delete('/:id', EliminarMaterial);
 
 module.exports = router;
